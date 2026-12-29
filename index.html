@@ -31,13 +31,14 @@ html
     .app { max-width: 1240px; margin: 0 auto; display: grid; gap: 10px; }
     header {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
     h1 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
     .sprint-badge { background: #7c3aed; color: #fff; font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
     .role-badge { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .stats { display: flex; flex-wrap: wrap; gap: 11px; font-size: 0.8rem; color: var(--muted); align-items: center; }
+    .warn-badge { background: #7f1d1d; border: 1px solid #ef4444; color: #fecaca; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; font-weight: 800; animation: blink 1s infinite; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); align-items: center; }
     .stats strong { color: var(--text); }
     .tabs { display: flex; gap: 6px; overflow-x: auto; align-items: center; }
     .tab-btn {
@@ -72,23 +73,28 @@ html
     .f1-light.on { background: #ef4444; border-color: #fca5a5; box-shadow: 0 0 12px #ef4444; }
     .sector-legend { display: flex; gap: 10px; font-size: 0.7rem; color: var(--muted); margin-top: 5px; align-items: center; flex-wrap: wrap; }
     .s-dot { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+    .cmd-bar {
+      background: #0f131b; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; margin-top: 8px; display: grid; gap: 6px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     button {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 8px 11px; min-height: 35px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     button:hover:not(:disabled) { border-color: #6b7b99; }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.sprint { background: #6d28d9; border-color: #8b5cf6; color: #fff; }
     button.ok { background: #166534; border-color: #22c55e; color: #fff; }
+    button.big-act { flex: 1 1 160px; font-size: 0.84rem; }
     select {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
       padding: 5px 8px; border-radius: 6px; font-size: 0.76rem;
     }
     .chip-group { display: inline-flex; gap: 3px; flex-wrap: wrap; align-items: center; }
     .chip {
-      padding: 4px 7px; font-size: 0.7rem; border-radius: 5px; background: #181e29; border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; min-height: 28px; font-size: 0.7rem; border-radius: 5px; background: #181e29; border: 1px solid var(--border); color: var(--muted);
     }
     .chip.active-push { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
     .chip.active-std  { background: #1e293b; border-color: #94a3b8; color: #f8fafc; }
@@ -98,11 +104,6 @@ html
     .chip.active-chg  { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
     .chip.active-pit  { background: #713f12; border-color: #facc15; color: #fef08a; }
     .chip.active-tire { background: #334155; border-color: #f8fafc; color: #ffffff; }
-    .quali-box {
-      background: linear-gradient(135deg, #171e2e, #0f131b);
-      border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-bottom: 8px;
-    }
-    .quali-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; color: #7dd3fc; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
     .radio-box {
       background: linear-gradient(135deg, #1e1b4b, #0f172a);
       border: 1px solid #818cf8; border-radius: 8px; padding: 10px; margin-bottom: 8px;
@@ -110,7 +111,7 @@ html
     }
     .radio-title { font-size: 0.78rem; font-weight: 800; color: #a5b4fc; margin-bottom: 4px; }
     .radio-msg { font-size: 0.8rem; margin-bottom: 8px; line-height: 1.45; }
-    .table-wrap { overflow-x: auto; max-height: 600px; overflow-y: auto; }
+    .table-wrap { overflow-x: auto; max-height: 620px; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
     th, td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     th { color: var(--muted); position: sticky; top: 0; background: var(--panel); z-index: 1; }
@@ -133,6 +134,8 @@ html
     .mini-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 0.73rem; }
     .bar-bg { width: 56px; height: 6px; background: #262e3d; border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
     .bar-fill { height: 100%; transition: width 0.2s; }
+    .cap-bar-bg { width: 100%; height: 9px; background: #262e3d; border-radius: 5px; overflow: hidden; margin: 6px 0; }
+    .cap-bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #38bdf8); transition: width 0.25s; }
     .log {
       height: 150px; overflow-y: auto; background: #0c0f15; border: 1px solid var(--border);
       border-radius: 8px; padding: 8px; font-size: 0.74rem; line-height: 1.48;
@@ -210,7 +213,7 @@ html
 <div id="startModal" class="modal-backdrop">
   <div class="modal">
     <h2 style="margin-top:0;">F1 Career Manager 2026</h2>
-    <p class="muted">2026年11チーム・22台レギュレーション準拠。Q1/Q2/Q3ノックアウト予選、実測レイアウト全24戦、公式スプリント6戦、5レッドライトスタート、チーム無線イベントを搭載。</p>
+    <p class="muted">全24サーキット精密レイアウト、Q1/Q2/Q3ノックアウト予選、2026年F1バジェットキャップ（年間開発上限 $215M）＆運用資金分離制を採用。</p>
     <div id="resumeWrap" style="display:none; margin:10px 0; padding:10px; background:#0f131b; border:1px solid #22c55e; border-radius:8px;">
       <div style="font-size:0.84rem; margin-bottom:6px; font-weight:700; color:#4ade80;">保存されたキャリアデータが見つかりました</div>
       <div id="resumeMeta" class="muted" style="margin-bottom:8px;"></div>
@@ -265,26 +268,29 @@ html
       <span class="badge">F1 2026</span>
       <span id="headerTeamName">キャリア未選択</span>
       <span id="headerRoleBadge" class="role-badge">TP</span>
+      <span id="hotSeatBadge" class="warn-badge" style="display:none;">解任危機</span>
     </h1>
     <div class="stats">
       <div>Year: <strong id="yearInfo">2026</strong></div>
-      <div>Round: <strong id="roundInfo">1/24</strong></div>
-      <div>信頼度: <strong id="confInfo">70%</strong></div>
-      <div>資金: <strong id="budgetInfo">$35M</strong></div>
-      <div>チームP: <strong id="ptsInfo">0</strong></div>
+      <div>Rd: <strong id="roundInfo">1/24</strong></div>
+      <div>信頼度: <strong id="confInfo">72%</strong></div>
+      <div>運用資金: <strong id="opFundInfo">$40M</strong></div>
+      <div>開発Cap: <strong id="devCapInfo">$215M</strong></div>
+      <div>Pts: <strong id="ptsInfo">0</strong></div>
       <div>天候: <strong id="weatherInfo">DRY</strong></div>
-      <button style="padding:4px 8px; font-size:0.72rem;" onclick="resetCareerConfirm()">初期化</button>
+      <button style="padding:4px 8px; min-height:28px; font-size:0.72rem;" onclick="resetCareerConfirm()">初期化</button>
     </div>
   </header>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('race')">予選・決勝</button>
-    <button class="tab-btn" onclick="switchTab('dev')">マシン開発</button>
+    <button class="tab-btn" onclick="switchTab('dev')">マシン開発 (Cap $215M)</button>
     <button class="tab-btn" onclick="switchTab('drivers')">ドライバー選定</button>
     <button class="tab-btn" onclick="switchTab('standings')">選手権・記録</button>
     <button class="tab-btn" onclick="switchTab('calendar')">2026カレンダー</button>
   </div>
 
+  <!-- レース画面 -->
   <div id="tab-race" class="tab-view">
     <div class="grid">
       <div style="display:grid; gap:10px;">
@@ -310,28 +316,24 @@ html
             <svg id="trackSvg" class="track" viewBox="0 0 600 290"></svg>
           </div>
           <div class="sector-legend">
-            <span><span class="s-dot" style="background:#facc15;"></span>Sector 1</span>
-            <span><span class="s-dot" style="background:#ef4444;"></span>Sector 2</span>
-            <span><span class="s-dot" style="background:#38bdf8;"></span>Sector 3</span>
-            <span><span class="s-dot" style="background:#64748b;height:2px;"></span>Pit Lane</span>
+            <span><span class="s-dot" style="background:#facc15;"></span>S1</span>
+            <span><span class="s-dot" style="background:#ef4444;"></span>S2</span>
+            <span><span class="s-dot" style="background:#38bdf8;"></span>S3</span>
+            <span><span class="s-dot" style="background:#64748b;height:2px;"></span>Pit</span>
             <span id="trackDirectionTxt" class="muted"></span>
           </div>
-          <div class="controls">
-            <button class="ok" id="qualiBtn" onclick="enterQualifying()">1. 予選 (Q1-Q3)</button>
-            <button class="sprint" id="sprintBtn" onclick="startSprint()" style="display:none;">2. スプリント開始</button>
-            <button class="primary" id="startBtn" onclick="triggerRaceStartLights()" disabled>2. 決勝スタート</button>
-            <button id="playBtn" onclick="togglePlay()" disabled>自動進行</button>
-            <button id="stepBtn" onclick="stepOneLap()" disabled>+1周</button>
-            <button id="speedBtn" onclick="toggleSpeed()" disabled>1x</button>
-            <label class="chk"><input type="checkbox" id="autoPauseChk" checked /> SC/雨で自動停止</label>
-            <button id="nextRoundBtn" class="primary" onclick="nextRound()" style="display:none;">次のGPへ</button>
+
+          <!-- 統合コマンドバー（すべての進行操作をここに集約） -->
+          <div class="cmd-bar">
+            <div class="controls" id="mainActionBar"></div>
+            <div class="controls" id="prepRow" style="padding-top:6px; border-top:1px solid var(--border);">
+              <span class="muted">FP設定:</span>
+              <span id="setupChips" class="chip-group"></span>
+              <button id="pitTrainBtn" onclick="trainPitCrew()" style="display:none; padding:4px 8px; min-height:28px; font-size:0.72rem;">RE特訓: ピット練習</button>
+              <span id="pitBonusTxt" class="muted"></span>
+            </div>
           </div>
-          <div class="controls" id="prepRow" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
-            <span class="muted">FPセッティング:</span>
-            <span id="setupChips" class="chip-group"></span>
-            <button id="pitTrainBtn" onclick="trainPitCrew()" style="display:none; padding:4px 8px; font-size:0.72rem;">RE特訓: ピット練習</button>
-            <span id="pitBonusTxt" class="muted"></span>
-          </div>
+
           <div class="muted" id="trackMeta" style="margin-top:6px;"></div>
         </section>
 
@@ -345,7 +347,6 @@ html
             <div class="radio-msg" id="radioMsg"></div>
             <div class="controls" id="radioChoices"></div>
           </div>
-          <div id="qualiControlBox" class="quali-box" style="display:none;"></div>
           <div id="engineerPanels"></div>
         </section>
 
@@ -380,9 +381,14 @@ html
     </div>
   </div>
 
+  <!-- マシン開発 -->
   <div id="tab-dev" class="tab-view" style="display:none;">
     <section class="card">
-      <h2>マシン開発（現在の資金: <span id="devBudgetTxt">$35M</span>）</h2>
+      <h2>マシン開発（2026 コストキャップ残高: <span id="devCapTxt" style="color:#4ade80;">$215.0M</span> / $215M）</h2>
+      <div class="cap-bar-bg"><div id="capBarFill" class="cap-bar-fill" style="width:100%;"></div></div>
+      <div class="muted" style="margin-bottom:10px;">
+        ※F1公式ルール通り、マシン開発予算は全チーム年間 <strong>$215M</strong> 上限で独立管理されます（ドライバー年俸・移籍金は「運用資金」から支払われます）。クラッシュ(DNF)時は修復費として開発枠から $3.5M が消費されます。
+      </div>
       <div id="devLockNote" class="lock-note" style="display:none;">現在は「レースエンジニア（RE）」役職のため、マシン開発の権限はありません。好成績や高信頼度（88%以上）でチーム代表（TP）への昇格／移籍オファーが届きます。</div>
       <div class="dev-layout">
         <div class="dev-svg-wrap">
@@ -398,15 +404,19 @@ html
         <div>
           <div id="devList"></div>
           <div class="lock-note" style="margin-top:10px; margin-bottom:0;">
-            <strong>開発コストと信頼性：</strong><br>
-            能力値が高いほど開発コストが上昇します（上限99）。また、信頼性（REL）が低いとシーズン後半にPU/ギアボックス交換による<strong>+5グリッド降格ペナルティ</strong>が発生することがあります。
+            <strong>開発とレギュレーション：</strong><br>
+            毎年開幕時に開発枠が <strong>$215M</strong> にリセットされます。信頼性（REL）を高めると、シーズン後半のPU交換グリッド降格やDNF修復費を防げます。
           </div>
         </div>
       </div>
     </section>
   </div>
 
+  <!-- ドライバー選定 -->
   <div id="tab-drivers" class="tab-view" style="display:none;">
+    <section class="card" style="margin-bottom:10px;">
+      <h2>チーム運用資金：<span id="driverOpFundTxt" style="color:#ffd166;">$40.0M</span> <span class="muted">（コストキャップ対象外：賞金で増加／年俸・移籍金に使用）</span></h2>
+    </section>
     <div id="driverLockNote" class="lock-note" style="display:none;">現在は「レースエンジニア（RE）」役職のため、ドライバー契約の権限はありません。</div>
     <div id="driverPhaseNote" class="lock-note" style="display:none;">予選開始後〜レース終了まではドライバー交代できません。次戦の予選前またはレース後に変更してください。</div>
     <div class="grid">
@@ -421,6 +431,7 @@ html
     </div>
   </div>
 
+  <!-- 選手権・記録 -->
   <div id="tab-standings" class="tab-view" style="display:none;">
     <div class="grid">
       <section class="card">
@@ -449,6 +460,7 @@ html
     </section>
   </div>
 
+  <!-- カレンダー -->
   <div id="tab-calendar" class="tab-view" style="display:none;">
     <section class="card">
       <h2>シーズンカレンダー（全<span id="calTotal">24</span>戦）</h2>
@@ -458,7 +470,8 @@ html
 </div>
 
 <script>
-const SAVE_KEY = "f1_career_manager_2026_v5";
+const SAVE_KEY = "f1_career_manager_2026_v6";
+const COST_CAP_ANNUAL = 215;
 
 const TIRE = {
   S: { name: "SOFT",   delta: -1.40, wear: 13.8, dryOnly: true },
@@ -496,6 +509,7 @@ const F1_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const SPRINT_POINTS = [8, 7, 6, 5, 4, 3, 2, 1];
 const PRIZE_BY_TEAM_POS = [25, 22, 19, 17, 15, 13, 12, 11, 10, 9, 8];
 
+// 全24戦 実測ベース精密SVGレイアウト（すべてM＝S/Fラインを起点・進行方向にトレース）
 const ALL_TRACKS = [
   {
     id:"AUS", name:"オーストラリアGP (Albert Park)", km:"5.278", laps:16, base:78.5, puW:0.52, aeroW:0.48, pitLoss:20.0, rainProb:0.20, otDiff:0.50,
@@ -522,61 +536,69 @@ const ALL_TRACKS = [
   },
   {
     id:"BHR", name:"バーレーンGP (Sakhir)", km:"5.412", laps:16, base:91.0, puW:0.58, aeroW:0.42, pitLoss:22.5, rainProb:0.02, otDiff:0.28,
-    s1:0.32, s2:0.39, dir:"時計回り (→ S/F)",
-    path:"M 218,238 L 468,238 C 492,238 498,218 476,210 L 348,184 C 318,178 318,154 348,146 L 424,132 L 456,144 L 496,118 C 522,102 526,64 494,50 C 468,38 432,46 410,64 L 246,72 C 194,76 172,106 202,126 C 232,146 218,172 162,188 L 106,204 C 80,212 80,238 108,238 L 218,238 Z",
-    pitPath:"M 160,245 L 415,245",
-    corners:[{x:508,y:226,n:"1"},{x:524,y:70,n:"4"},{x:395,y:52,n:"8"},{x:180,y:106,n:"10"},{x:72,y:228,n:"14"}]
+    s1:0.32, s2:0.39, dir:"時計回り (↑ S/F)",
+    // メインストレートが左の縦直線(上向き) -> T1鋭角右ヘアピン -> T4右ヘアピン -> 中盤ツノT8/T10 -> 右下T11-13 -> 下辺T14へ
+    path:"M 148,178 L 148,40 C 148,20 176,22 174,44 L 170,70 L 222,72 L 456,46 C 478,44 484,68 462,76 L 390,102 C 362,112 370,136 342,144 L 316,138 C 292,134 288,160 316,166 L 374,172 L 382,196 L 312,212 C 292,216 294,238 320,242 L 484,248 C 516,248 528,224 504,208 L 494,178 C 492,158 524,154 534,178 L 548,236 C 554,262 528,274 492,272 L 212,264 C 176,264 148,246 148,216 L 148,178 Z",
+    pitPath:"M 138,228 L 138,76",
+    corners:[{x:164,y:24,n:"1"},{x:476,y:40,n:"4"},{x:288,y:152,n:"8"},{x:288,y:226,n:"10"},{x:536,y:160,n:"13"},{x:162,y:266,n:"14"}]
   },
   {
     id:"KSA", name:"サウジアラビアGP (Jeddah)", km:"6.174", laps:15, base:88.4, puW:0.68, aeroW:0.32, pitLoss:20.5, rainProb:0.02, otDiff:0.42,
-    s1:0.35, s2:0.33, dir:"反時計回り (↗ S/F)",
-    path:"M 142,196 L 212,172 L 248,180 L 288,160 L 332,164 L 376,142 L 425,134 L 482,110 L 532,82 C 556,70 562,102 536,114 L 458,140 L 408,164 L 352,178 L 282,198 L 194,222 L 106,242 C 62,252 48,220 78,208 L 142,196 Z",
-    pitPath:"M 96,214 L 192,184",
-    corners:[{x:60,y:246,n:"1"},{x:252,y:194,n:"4"},{x:556,y:90,n:"13"},{x:412,y:178,n:"22"},{x:72,y:192,n:"27"}]
+    s1:0.35, s2:0.33, dir:"反時計回り (↖ S/F)",
+    // 細長い平行うねり（右下がT27、左上がT13ヘアピン）
+    path:"M 432,198 L 352,168 L 325,176 L 288,150 L 252,156 L 212,130 L 172,134 L 122,102 L 62,64 C 42,50 62,28 84,42 L 154,84 L 198,108 L 245,120 L 298,136 L 368,162 L 456,192 L 538,226 C 560,236 544,262 518,248 L 462,212 L 432,198 Z",
+    pitPath:"M 498,236 L 418,198",
+    corners:[{x:556,y:242,n:"1"},{x:324,y:190,n:"4"},{x:48,y:42,n:"13"},{x:256,y:106,n:"22"},{x:516,y:262,n:"27"}]
   },
   {
     id:"MIA", name:"マイアミGP (Miami)", km:"5.412", laps:16, base:89.0, puW:0.55, aeroW:0.45, pitLoss:21.0, rainProb:0.25, otDiff:0.40, sprint:true,
     s1:0.33, s2:0.35, dir:"反時計回り (← S/F)",
-    path:"M 295,218 L 118,218 C 86,218 76,184 96,154 L 122,112 C 138,84 166,76 196,96 L 222,116 L 388,116 C 422,116 446,92 478,90 C 514,88 532,122 508,148 C 482,176 444,186 408,188 C 374,190 352,218 318,218 L 295,218 Z",
-    pitPath:"M 342,226 L 175,226",
-    bgSvg:`<ellipse cx="290" cy="166" rx="68" ry="26" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>`,
-    corners:[{x:74,y:204,n:"1"},{x:164,y:68,n:"7"},{x:526,y:116,n:"11"},{x:372,y:174,n:"16"},{x:316,y:234,n:"17"}]
+    // スタジアム北側にメイン(左向き)、左上にT6-8ループ、上にT8->T11直線、右にT12-16シケイン、下にT16->T17超ロング直線、左下T17折り返し
+    path:"M 342,132 L 212,132 L 194,108 L 176,118 L 156,82 C 138,52 84,56 76,92 C 68,124 106,136 138,116 L 176,84 L 462,58 C 492,54 504,80 480,96 L 452,126 L 484,154 L 468,176 L 520,196 C 534,204 526,228 498,228 L 76,232 C 50,232 50,208 78,202 L 198,174 L 382,168 C 402,168 402,132 372,132 L 342,132 Z",
+    pitPath:"M 368,124 L 228,124",
+    bgSvg:`<ellipse cx="294" cy="182" rx="68" ry="22" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>`,
+    corners:[{x:205,y:148,n:"1"},{x:72,y:76,n:"7"},{x:504,y:72,n:"11"},{x:496,y:152,n:"14"},{x:48,y:222,n:"17"}]
   },
   {
     id:"CAN", name:"カナダGP (Montreal)", km:"4.361", laps:17, base:73.2, puW:0.64, aeroW:0.36, pitLoss:19.0, rainProb:0.28, otDiff:0.36, sprint:true,
     s1:0.31, s2:0.35, dir:"時計回り (→ S/F)",
-    path:"M 192,196 L 245,180 L 278,196 L 328,174 L 378,176 L 426,196 L 502,184 C 538,178 542,142 506,132 L 352,116 L 265,120 L 195,104 L 136,116 C 88,126 68,170 96,192 L 154,202 L 176,184 L 192,196 Z",
-    pitPath:"M 164,204 L 244,190",
-    corners:[{x:236,y:166,n:"2"},{x:334,y:158,n:"6"},{x:540,y:156,n:"10"},{x:176,y:170,n:"14"}]
+    // 左下のChampions Wallシケイン -> S/F -> T1-2左ループ -> 中盤シケイン -> 右端T10ヘアピン -> 上辺カジノストレート
+    path:"M 142,210 L 188,206 C 204,194 186,174 206,166 C 228,158 242,188 268,186 L 315,172 L 348,188 L 412,172 L 456,192 L 528,178 C 556,172 556,144 524,142 L 342,126 L 235,126 L 142,136 C 98,142 74,174 96,204 L 114,220 L 128,200 L 142,210 Z",
+    pitPath:"M 122,218 L 194,212",
+    corners:[{x:202,y:152,n:"2"},{x:322,y:156,n:"6"},{x:560,y:160,n:"10"},{x:114,y:236,n:"14"}]
   },
   {
     id:"MCO", name:"モナコGP (Monaco)", km:"3.337", laps:17, base:72.8, puW:0.22, aeroW:0.78, pitLoss:20.0, rainProb:0.20, otDiff:0.95,
     s1:0.34, s2:0.34, dir:"時計回り (↗ S/F)",
-    path:"M 134,208 L 164,142 L 184,104 L 222,84 L 264,86 L 298,62 C 318,50 338,72 316,88 C 296,104 330,118 354,96 L 422,84 L 484,108 C 520,122 508,168 458,184 L 394,196 L 354,170 L 320,184 L 280,156 L 240,174 L 210,218 C 190,244 108,248 122,218 L 134,208 Z",
+    // サンデボーテ -> ボーリヴァージュ -> フェアモントヘアピン突起 -> ポルティエ -> トンネル -> シケイン -> タバコ -> プール -> ラスカス
+    path:"M 134,208 L 162,140 L 184,102 L 222,82 L 264,84 L 296,60 C 314,48 334,68 312,84 C 292,98 326,116 354,94 L 424,84 L 488,108 C 524,122 512,168 460,184 L 392,196 L 352,168 L 318,182 L 278,154 L 238,172 L 210,218 C 190,244 108,248 122,218 L 134,208 Z",
     pitPath:"M 178,224 L 138,182",
     bgSvg:`<path d="M 275,260 C 310,215 395,212 465,205 L 570,205 L 570,280 L 265,280 Z" fill="#0ea5e9" fill-opacity="0.16"/>`,
-    corners:[{x:150,y:116,n:"1"},{x:322,y:52,n:"6"},{x:508,y:134,n:"9"},{x:388,y:212,n:"10"},{x:182,y:248,n:"18"}]
+    corners:[{x:150,y:116,n:"1"},{x:322,y:48,n:"6"},{x:512,y:134,n:"9"},{x:388,y:212,n:"10"},{x:182,y:248,n:"18"}]
   },
   {
     id:"BCN", name:"バルセロナGP (Barcelona)", km:"4.657", laps:16, base:75.8, puW:0.42, aeroW:0.58, pitLoss:21.5, rainProb:0.15, otDiff:0.62,
     s1:0.32, s2:0.36, dir:"時計回り (→ S/F)",
-    path:"M 225,216 L 390,216 C 442,216 472,182 452,144 C 434,110 378,120 340,104 C 300,86 266,56 212,66 C 158,76 108,100 126,142 C 144,182 184,162 178,184 C 172,202 122,202 96,208 C 84,210 100,216 118,216 L 225,216 Z",
-    pitPath:"M 176,223 L 368,223",
-    corners:[{x:462,y:194,n:"1"},{x:450,y:118,n:"3"},{x:220,y:52,n:"5"},{x:110,y:134,n:"10"},{x:96,y:226,n:"14"}]
+    // メイン(右向き) -> T1-2シケイン -> ロング右T3 -> T4ヘアピン -> 下ってT5左ヘアピン -> T7-8 -> T9カンプサ -> T10ヘアピン -> スタジアム -> 高速最終
+    path:"M 245,222 L 420,222 L 434,206 L 448,214 C 482,214 504,166 472,130 C 446,100 398,108 368,124 L 318,92 C 296,76 266,86 246,74 L 212,52 C 188,44 166,68 188,88 L 222,118 L 194,142 C 166,154 134,124 106,136 C 78,148 82,188 118,196 L 146,204 C 122,212 100,214 100,222 L 245,222 Z",
+    pitPath:"M 168,230 L 392,230",
+    corners:[{x:436,y:192,n:"1"},{x:490,y:146,n:"3"},{x:356,y:136,n:"5"},{x:184,y:44,n:"9"},{x:92,y:166,n:"10"},{x:100,y:238,n:"14"}]
   },
   {
     id:"AUT", name:"オーストリアGP (Red Bull Ring)", km:"4.318", laps:17, base:66.5, puW:0.65, aeroW:0.35, pitLoss:20.0, rainProb:0.30, otDiff:0.30,
     s1:0.28, s2:0.42, dir:"時計回り (→ S/F)",
-    path:"M 218,222 L 330,222 L 386,198 L 460,152 L 502,116 C 524,94 498,50 448,56 L 252,76 C 184,82 136,112 162,148 C 186,180 218,164 212,188 C 206,208 135,208 96,214 C 84,216 96,222 114,222 L 218,222 Z",
-    pitPath:"M 172,229 L 315,229",
-    corners:[{x:388,y:214,n:"1"},{x:516,y:86,n:"3"},{x:240,y:62,n:"4"},{x:144,y:144,n:"6"},{x:100,y:236,n:"9"}]
+    // 直線基調の鋭角ブーメラン型：メイン(右向き) -> T1右 -> 上り直線 -> T3鋭角ヘアピン -> 下り直線 -> T4右 -> 高速左T6-7 -> 最終T9-10
+    path:"M 248,224 L 385,224 C 402,224 410,204 398,190 L 496,64 C 508,48 486,32 464,44 L 228,118 C 208,124 206,144 228,154 L 272,172 L 154,186 C 126,190 112,212 132,224 L 248,224 Z",
+    pitPath:"M 185,232 L 355,232",
+    corners:[{x:418,y:208,n:"1"},{x:508,y:48,n:"3"},{x:194,y:132,n:"4"},{x:288,y:178,n:"7"},{x:114,y:212,n:"9"}]
   },
   {
     id:"GBR", name:"イギリスGP (Silverstone)", km:"5.891", laps:15, base:87.5, puW:0.48, aeroW:0.52, pitLoss:21.0, rainProb:0.40, otDiff:0.42, sprint:true,
-    s1:0.31, s2:0.38, dir:"時計回り (→ S/F)",
-    path:"M 205,224 L 256,224 C 288,224 300,194 322,182 C 348,168 380,180 402,154 C 426,126 442,84 488,78 C 530,72 544,120 504,154 L 410,226 C 364,258 286,250 232,240 L 178,226 C 154,218 148,176 118,152 C 88,128 78,94 114,92 C 148,90 158,136 135,168 C 116,194 118,224 146,224 L 205,224 Z",
-    pitPath:"M 164,231 L 246,231",
-    corners:[{x:295,y:205,n:"1"},{x:114,y:76,n:"6"},{x:104,y:212,n:"9"},{x:368,y:152,n:"11"},{x:528,y:96,n:"15"},{x:402,y:248,n:"16"}]
+    s1:0.31, s2:0.38, dir:"時計回り (↗ S/F)",
+    // ハミルトンストレート -> アビー/ファーム -> ヴィレッジ/ループ -> ウェリントン -> ブルックランズ/ラフィールド -> コプス -> マゴッツベケッツ -> ハンガー -> ストウ -> クラブ
+    path:"M 196,216 L 268,178 L 288,186 L 308,166 L 282,150 L 312,134 L 238,94 C 218,84 210,56 238,48 C 266,40 294,68 332,68 L 418,68 C 446,68 456,96 426,108 L 404,118 L 434,132 L 404,148 L 444,162 L 424,234 C 418,256 382,258 358,246 L 332,258 L 296,246 L 222,238 L 172,230 C 156,226 168,220 196,216 Z",
+    pitPath:"M 184,224 L 260,186",
+    corners:[{x:274,y:164,n:"1"},{x:218,y:56,n:"7"},{x:454,y:84,n:"9"},{x:458,y:152,n:"11"},{x:428,y:252,n:"15"},{x:316,y:266,n:"17"}]
   },
   {
     id:"BEL", name:"ベルギーGP (Spa-Francorchamps)", km:"7.004", laps:14, base:104.5, puW:0.58, aeroW:0.42, pitLoss:23.0, rainProb:0.48, otDiff:0.32,
@@ -588,51 +610,59 @@ const ALL_TRACKS = [
   {
     id:"HUN", name:"ハンガリーGP (Hungaroring)", km:"4.381", laps:17, base:77.2, puW:0.32, aeroW:0.68, pitLoss:20.5, rainProb:0.20, otDiff:0.78,
     s1:0.34, s2:0.36, dir:"時計回り (→ S/F)",
-    path:"M 228,216 L 370,216 C 432,216 474,182 456,138 C 440,98 378,96 336,122 C 304,142 284,116 258,92 C 228,66 168,72 132,102 C 98,130 108,168 148,180 C 184,190 162,206 112,210 C 98,212 108,216 124,216 L 228,216 Z",
-    pitPath:"M 176,223 L 340,223",
-    corners:[{x:466,y:186,n:"1"},{x:432,y:96,n:"2"},{x:218,y:62,n:"6"},{x:102,y:146,n:"12"},{x:104,y:228,n:"14"}]
+    // メイン(下辺右向き) -> T1右ヘアピン -> T2左大きく下り -> T4高速左 -> T6-7シケイン -> くねくね中盤 -> T12-13-14最終ループ
+    path:"M 245,222 L 435,222 C 458,222 464,198 442,190 L 385,174 C 356,166 364,132 396,126 L 444,116 C 468,110 464,74 434,76 L 348,82 L 328,62 L 298,74 L 284,54 C 262,38 228,54 242,84 L 266,124 L 222,148 L 194,126 L 148,142 C 122,150 132,184 162,188 L 182,194 C 154,206 112,202 112,222 L 245,222 Z",
+    pitPath:"M 176,230 L 395,230",
+    corners:[{x:462,y:206,n:"1"},{x:462,y:92,n:"3"},{x:256,y:44,n:"6"},{x:122,y:164,n:"12"},{x:108,y:236,n:"14"}]
   },
   {
     id:"NED", name:"オランダGP (Zandvoort)", km:"4.259", laps:17, base:72.0, puW:0.36, aeroW:0.64, pitLoss:19.5, rainProb:0.35, otDiff:0.76, sprint:true,
     s1:0.33, s2:0.35, dir:"時計回り (→ S/F)",
-    path:"M 205,216 L 290,216 C 340,216 360,178 408,172 C 458,166 504,136 490,92 C 476,50 404,52 358,82 C 314,110 280,128 244,96 C 210,66 148,74 116,118 C 86,160 90,216 114,216 L 205,216 Z",
-    pitPath:"M 148,223 L 280,223",
-    corners:[{x:352,y:212,n:"1"},{x:498,y:106,n:"3"},{x:322,y:92,n:"7"},{x:172,y:68,n:"10"},{x:86,y:188,n:"14"}]
+    // メイン(右向き) -> T1タルザン(180度折り返し) -> T3フーゲンホルツ(逆向き折り返し) -> 高速S字 -> 東側T7-8 -> T9-10アウディS -> 最終バンクT14
+    path:"M 225,224 L 385,224 C 408,224 412,198 386,194 L 285,184 C 264,182 266,158 292,152 L 368,136 C 408,128 438,88 476,84 C 514,80 526,118 494,136 L 444,162 C 422,174 446,198 468,184 L 498,164 C 522,152 536,184 508,204 L 444,234 L 296,246 L 146,246 C 98,246 86,214 128,214 L 225,224 Z",
+    pitPath:"M 185,234 L 352,234",
+    corners:[{x:412,y:208,n:"1"},{x:256,y:168,n:"3"},{x:516,y:98,n:"7"},{x:526,y:190,n:"11"},{x:94,y:232,n:"14"}]
   },
   {
     id:"ITA", name:"イタリアGP (Monza)", km:"5.793", laps:15, base:80.5, puW:0.76, aeroW:0.24, pitLoss:24.0, rainProb:0.15, otDiff:0.25,
     s1:0.31, s2:0.35, dir:"時計回り (→ S/F)",
-    path:"M 225,222 L 422,222 L 442,206 L 458,216 C 490,218 506,186 488,154 L 450,122 L 410,128 L 386,104 L 308,86 L 278,96 L 254,78 L 154,76 C 102,76 74,118 82,174 L 92,222 L 225,222 Z",
-    pitPath:"M 164,229 L 385,229",
-    corners:[{x:445,y:192,n:"1"},{x:498,y:168,n:"3"},{x:440,y:104,n:"4"},{x:308,y:70,n:"6"},{x:268,y:112,n:"8"},{x:70,y:152,n:"11"}]
+    // メイン(下辺右向き) -> 1シケイン -> クルヴァグランデ(右大回り) -> 2シケイン -> レズモ1・2 -> セラリオ -> アスカリ -> バックストレート -> パラボリカ
+    path:"M 245,224 L 442,224 L 456,208 L 474,216 C 508,216 528,174 494,142 L 458,118 L 442,126 L 424,108 L 352,82 L 328,96 L 288,78 L 266,94 L 244,72 L 154,68 C 96,66 66,114 74,174 C 80,214 108,224 146,224 L 245,224 Z",
+    pitPath:"M 176,232 L 408,232",
+    corners:[{x:462,y:192,n:"1"},{x:520,y:168,n:"3"},{x:352,y:66,n:"6"},{x:268,y:112,n:"8"},{x:64,y:148,n:"11"}]
   },
   {
     id:"MAD", name:"スペインGP (MADRING)", km:"5.414", laps:16, base:86.0, puW:0.54, aeroW:0.46, pitLoss:21.5, rainProb:0.12, otDiff:0.45,
     s1:0.33, s2:0.36, dir:"時計回り (→ S/F)",
-    path:"M 215,216 L 315,216 L 352,196 L 425,188 L 486,142 C 522,114 504,58 446,56 C 392,54 352,82 318,116 L 248,114 L 218,92 L 154,104 L 138,144 L 106,158 C 86,170 86,216 114,216 L 215,216 Z",
-    pitPath:"M 160,223 L 300,223",
-    corners:[{x:344,y:212,n:"1"},{x:484,y:62,n:"12"},{x:220,y:76,n:"16"},{x:90,y:192,n:"22"}]
+    // 南のIFEMA展示場ストレート＆直角クランク -> 北側バルデベバス -> 北東の大バンク「La Monumental(T12)」 -> 南へ戻る
+    path:"M 215,222 L 325,222 L 348,196 L 435,196 L 435,160 L 495,152 C 538,144 542,68 482,52 C 428,38 386,74 352,114 L 262,116 L 238,84 L 182,84 L 166,124 L 114,132 L 114,186 L 84,200 C 74,212 92,222 114,222 L 215,222 Z",
+    pitPath:"M 155,230 L 300,230",
+    corners:[{x:344,y:236,n:"1"},{x:450,y:204,n:"5"},{x:524,y:76,n:"12"},{x:210,y:70,n:"17"},{x:84,y:216,n:"22"}]
   },
   {
     id:"AZE", name:"アゼルバイジャンGP (Baku)", km:"6.003", laps:15, base:102.5, puW:0.68, aeroW:0.32, pitLoss:21.0, rainProb:0.08, otDiff:0.30,
     s1:0.30, s2:0.36, dir:"反時計回り (← S/F)",
-    path:"M 260,226 L 82,226 L 82,178 L 146,178 L 146,128 L 222,128 L 222,102 L 256,74 L 422,74 L 422,120 L 496,120 L 496,202 L 438,226 L 260,226 Z",
-    pitPath:"M 340,234 L 155,234",
-    corners:[{x:68,y:226,n:"1"},{x:132,y:116,n:"4"},{x:246,y:58,n:"8"},{x:436,y:64,n:"15"},{x:512,y:202,n:"16"}]
+    // 下辺が超ロング2.2kmストレート(左向き) -> T1-3左直角連続 -> 城壁狭小区間(左上突き出しT8-12) -> 高速左戻りで下辺へ
+    path:"M 295,228 L 88,228 L 88,162 L 154,162 L 154,114 L 222,114 L 232,74 L 176,56 C 160,50 164,34 186,38 L 288,52 L 325,84 L 404,84 L 404,132 L 498,132 L 498,202 L 424,228 L 295,228 Z",
+    pitPath:"M 345,236 L 145,236",
+    corners:[{x:72,y:228,n:"1"},{x:142,y:102,n:"4"},{x:154,y:44,n:"8-12"},{x:418,y:118,n:"15"},{x:514,y:204,n:"16"}]
   },
   {
     id:"SGP", name:"シンガポールGP (Marina Bay)", km:"4.940", laps:16, base:91.8, puW:0.34, aeroW:0.66, pitLoss:23.0, rainProb:0.30, otDiff:0.78, sprint:true,
     s1:0.34, s2:0.35, dir:"反時計回り (← S/F)",
-    path:"M 205,216 L 102,216 L 96,188 L 138,166 L 138,96 L 224,66 L 302,88 L 420,68 L 516,100 L 496,162 L 438,144 L 385,182 L 278,182 L 245,216 L 205,216 Z",
-    pitPath:"M 245,223 L 132,223",
-    corners:[{x:82,y:212,n:"1"},{x:126,y:86,n:"5"},{x:424,y:54,n:"10"},{x:528,y:96,n:"14"},{x:278,y:198,n:"17"}]
+    // 反時計回り・直角都市型（T1-3 -> 長いラッフルズ通り -> T5-9 -> アンダーソン橋T13折り返し -> 湾岸ストレートT14-19直線化）
+    path:"M 245,220 L 118,220 L 106,196 L 144,174 L 144,104 L 232,62 L 266,84 L 336,72 L 385,96 L 434,76 L 516,102 L 494,162 L 438,144 L 385,184 L 315,184 L 282,220 L 245,220 Z",
+    pitPath:"M 262,228 L 148,228",
+    bgSvg:`<path d="M 275,186 L 455,186 L 485,250 L 260,250 Z" fill="#0ea5e9" fill-opacity="0.14"/>`,
+    corners:[{x:96,y:216,n:"1"},{x:132,y:92,n:"5"},{x:436,y:62,n:"10"},{x:530,y:98,n:"13"},{x:316,y:198,n:"16"}]
   },
   {
     id:"USA", name:"アメリカGP (COTA Austin)", km:"5.513", laps:15, base:94.5, puW:0.50, aeroW:0.50, pitLoss:21.5, rainProb:0.15, otDiff:0.38,
     s1:0.33, s2:0.37, dir:"反時計回り (← S/F)",
-    path:"M 218,224 L 102,224 C 84,224 76,182 96,204 C 132,248 218,250 278,226 L 476,144 C 528,118 532,82 498,74 C 456,64 414,80 386,104 C 358,128 342,118 318,142 C 294,166 282,155 256,172 C 232,188 228,224 218,224 Z",
-    pitPath:"M 225,231 L 122,231",
-    corners:[{x:74,y:216,n:"1"},{x:295,y:134,n:"3-6"},{x:522,y:86,n:"11"},{x:268,y:246,n:"15"},{x:148,y:244,n:"20"}]
+    // 左下の急坂T1ヘアピン -> 右上方向へ連続S字(T3-6) -> 右上T11ヘアピン -> 長い南西向きバックストレート -> T12-18スタジアム
+    path:"M 218,222 L 88,222 C 66,222 68,188 94,196 C 122,204 148,180 176,174 C 204,168 214,142 242,140 C 272,138 282,110 312,112 C 344,114 358,86 392,84 L 484,56 C 512,48 524,78 494,96 L 296,204 L 312,232 L 268,248 L 222,238 L 218,222 Z",
+    pitPath:"M 205,230 L 116,230",
+    corners:[{x:58,y:212,n:"1"},{x:235,y:126,n:"3-6"},{x:516,y:62,n:"11"},{x:294,y:252,n:"15"},{x:212,y:250,n:"19"}]
   },
   {
     id:"MEX", name:"メキシコシティGP (Hermanos Rodriguez)", km:"4.304", laps:17, base:77.8, puW:0.62, aeroW:0.38, pitLoss:21.5, rainProb:0.12, otDiff:0.46,
@@ -644,46 +674,51 @@ const ALL_TRACKS = [
   },
   {
     id:"BRA", name:"ブラジルGP (Interlagos)", km:"4.309", laps:17, base:70.8, puW:0.54, aeroW:0.46, pitLoss:21.0, rainProb:0.42, otDiff:0.34,
-    s1:0.28, s2:0.42, dir:"反時計回り (↗ S/F)",
-    path:"M 195,212 L 110,206 C 96,205 95,190 102,172 C 118,126 178,108 228,128 C 278,148 316,118 362,86 C 408,54 472,48 492,82 C 512,118 492,164 445,180 C 402,194 365,180 325,186 C 286,192 272,218 235,216 L 195,212 Z",
-    pitPath:"M 248,222 L 136,214",
-    corners:[{x:92,y:198,n:"1-2"},{x:185,y:106,n:"4"},{x:478,y:58,n:"8"},{x:462,y:192,n:"12"},{x:268,y:230,n:"14"}]
+    s1:0.28, s2:0.42, dir:"反時計回り (↙ S/F)",
+    // 左下のセナS字 -> デシダ・ド・ラゴ -> フェラドゥーラ -> ラランジーニャ -> ピニェイリーニョ -> ジュンサォン -> 長い上りスビダ
+    path:"M 205,212 L 122,226 C 102,228 96,204 114,194 L 106,174 C 98,142 138,112 184,126 L 258,152 L 325,104 C 368,68 442,48 486,78 C 522,104 510,162 462,174 L 412,182 C 378,186 382,152 354,154 C 328,156 324,188 296,196 L 245,204 L 205,212 Z",
+    pitPath:"M 248,220 L 146,232",
+    corners:[{x:90,y:212,n:"1-2"},{x:162,y:106,n:"4"},{x:496,y:68,n:"6-7"},{x:352,y:140,n:"9"},{x:294,y:212,n:"12"}]
   },
   {
     id:"LAS", name:"ラスベガスGP (Las Vegas Strip)", km:"6.201", laps:15, base:93.0, puW:0.74, aeroW:0.26, pitLoss:21.0, rainProb:0.05, otDiff:0.26,
     s1:0.34, s2:0.34, dir:"反時計回り (← S/F)",
-    path:"M 265,216 L 92,216 C 76,126 96,74 156,74 L 342,74 C 392,94 448,84 486,126 C 524,168 504,216 445,216 L 265,216 Z",
-    pitPath:"M 325,224 L 160,224",
-    corners:[{x:78,y:212,n:"1"},{x:142,y:60,n:"7"},{x:496,y:116,n:"12"},{x:452,y:232,n:"14"}]
+    // 特徴的な「逆さブタ」型：右下のメイン(左向き) -> 左上のスフィア大外回り -> 右のストリップ2km斜め直線 -> 右下シケイン
+    path:"M 255,214 L 118,214 L 94,174 L 128,148 C 142,138 128,108 106,108 L 86,108 C 66,108 62,74 88,64 L 152,44 C 184,36 208,68 238,74 L 478,76 C 506,76 516,104 494,122 L 382,198 L 368,216 L 348,206 L 325,214 L 255,214 Z",
+    pitPath:"M 305,222 L 152,222",
+    bgSvg:`<circle cx="155" cy="76" r="14" fill="#6366f1" fill-opacity="0.35" stroke="#818cf8" stroke-width="1"/>`,
+    corners:[{x:82,y:178,n:"1"},{x:70,y:76,n:"5-9"},{x:508,y:96,n:"12"},{x:378,y:224,n:"14"}]
   },
   {
     id:"QAT", name:"カタールGP (Lusail)", km:"5.419", laps:16, base:82.5, puW:0.46, aeroW:0.54, pitLoss:23.0, rainProb:0.02, otDiff:0.56,
     s1:0.33, s2:0.35, dir:"時計回り (→ S/F)",
-    path:"M 218,216 L 365,216 C 435,216 495,176 495,120 C 495,64 415,54 355,84 C 305,110 275,154 215,134 C 165,118 110,130 95,176 C 88,196 90,216 102,216 L 218,216 Z",
-    pitPath:"M 155,224 L 325,224",
-    corners:[{x:456,y:198,n:"1"},{x:476,y:66,n:"6"},{x:225,y:120,n:"10"},{x:84,y:196,n:"16"}]
+    // 長いメインストレート(右向き) -> T1右 -> 連続高速S字 -> 北東T6鋭角左折り返し -> 東ループ -> T10左折り返し -> T12-15高速右連続
+    path:"M 225,224 L 442,224 C 464,224 470,198 446,192 L 376,178 C 350,172 354,142 384,136 L 448,124 C 474,118 476,84 446,72 C 414,58 378,76 342,88 L 285,106 C 258,114 246,82 214,76 C 176,68 144,100 162,136 C 180,170 218,160 212,184 C 206,204 128,188 106,206 C 92,218 108,224 134,224 L 225,224 Z",
+    pitPath:"M 164,232 L 395,232",
+    corners:[{x:472,y:208,n:"1"},{x:472,y:96,n:"6"},{x:264,y:118,n:"10"},{x:148,y:126,n:"12-14"},{x:92,y:216,n:"16"}]
   },
   {
     id:"ABU", name:"アブダビGP (Yas Marina)", km:"5.281", laps:16, base:84.8, puW:0.52, aeroW:0.48, pitLoss:21.5, rainProb:0.02, otDiff:0.44,
     s1:0.30, s2:0.36, dir:"反時計回り (← S/F)",
-    path:"M 225,212 L 96,212 C 76,186 76,134 106,112 C 145,82 195,116 245,106 L 405,70 C 470,56 515,96 485,136 C 455,176 405,212 345,212 L 225,212 Z",
-    pitPath:"M 275,220 L 140,220",
-    corners:[{x:82,y:212,n:"1"},{x:116,y:96,n:"5"},{x:462,y:58,n:"9"},{x:482,y:168,n:"12"},{x:352,y:226,n:"16"}]
+    // 下辺メイン(左向き) -> T1左 -> T2-4 S字 -> 左端T5ヘアピン折り返し -> 北側1.2km直線 -> T6-7シケイン -> 東端T9高速左バンク -> ホテル下セクション
+    path:"M 245,214 L 118,214 L 94,186 L 122,158 L 96,126 C 84,110 102,92 122,102 L 154,118 L 432,68 L 448,54 L 468,66 L 522,68 C 544,70 546,104 518,118 L 368,176 L 348,158 L 315,172 L 332,202 L 296,214 L 245,214 Z",
+    pitPath:"M 272,222 L 146,222",
+    corners:[{x:84,y:192,n:"1"},{x:92,y:98,n:"5"},{x:452,y:42,n:"6-7"},{x:542,y:88,n:"9"},{x:322,y:216,n:"16"}]
   }
 ];
 
 const INITIAL_TEAMS = [
-  { id:"MCL", name:"McLaren",       color:"#ff8000", pu:86, aero:87, rel:84, expectPos:2, pts:0 },
-  { id:"MER", name:"Mercedes",      color:"#00d2be", pu:86, aero:85, rel:85, expectPos:2, pts:0 },
-  { id:"FER", name:"Ferrari",       color:"#dc0000", pu:85, aero:84, rel:82, expectPos:3, pts:0 },
-  { id:"RBR", name:"Red Bull",      color:"#1e41ff", pu:84, aero:84, rel:81, expectPos:3, pts:0 },
-  { id:"WIL", name:"Williams",      color:"#005aff", pu:80, aero:77, rel:79, expectPos:5, pts:0 },
-  { id:"AST", name:"Aston Martin",  color:"#006f62", pu:79, aero:80, rel:78, expectPos:6, pts:0 },
-  { id:"ALP", name:"Alpine",        color:"#0090ff", pu:78, aero:77, rel:77, expectPos:7, pts:0 },
-  { id:"RBS", name:"Racing Bulls",  color:"#4e7fff", pu:77, aero:76, rel:78, expectPos:8, pts:0 },
-  { id:"HAS", name:"Haas",          color:"#b6babd", pu:76, aero:75, rel:76, expectPos:9, pts:0 },
-  { id:"AUD", name:"Audi",          color:"#52e252", pu:75, aero:75, rel:75, expectPos:9, pts:0 },
-  { id:"CAD", name:"Cadillac",      color:"#cbd5e1", pu:73, aero:73, rel:74, expectPos:10, pts:0 }
+  { id:"MCL", name:"McLaren",       color:"#ff8000", pu:86, aero:87, rel:84, expectPos:2, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"MER", name:"Mercedes",      color:"#00d2be", pu:86, aero:85, rel:85, expectPos:2, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"FER", name:"Ferrari",       color:"#dc0000", pu:85, aero:84, rel:82, expectPos:3, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"RBR", name:"Red Bull",      color:"#1e41ff", pu:84, aero:84, rel:81, expectPos:3, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"WIL", name:"Williams",      color:"#005aff", pu:80, aero:77, rel:79, expectPos:5, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"AST", name:"Aston Martin",  color:"#006f62", pu:79, aero:80, rel:78, expectPos:6, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"ALP", name:"Alpine",        color:"#0090ff", pu:78, aero:77, rel:77, expectPos:7, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"RBS", name:"Racing Bulls",  color:"#4e7fff", pu:77, aero:76, rel:78, expectPos:8, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"HAS", name:"Haas",          color:"#b6babd", pu:76, aero:75, rel:76, expectPos:9, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"AUD", name:"Audi",          color:"#52e252", pu:75, aero:75, rel:75, expectPos:9, pts:0, devCapLeft:COST_CAP_ANNUAL },
+  { id:"CAD", name:"Cadillac",      color:"#cbd5e1", pu:73, aero:73, rel:74, expectPos:10, pts:0, devCapLeft:COST_CAP_ANNUAL }
 ];
 
 const INITIAL_DRIVERS = [
@@ -730,11 +765,13 @@ let state = {
   playerTeamId: "MCL",
   role: "TP",
   confidence: 72,
-  round: 0, lap: 0, totalLapsCurrent: 15, budget: 35,
+  lowConfStreak: 0,
+  round: 0, lap: 0, totalLapsCurrent: 15,
+  opFund: 40, // チーム運用資金（ドライバー年俸・契約・賞金）
   phase: "PRE",
   weather: "DRY", nextWeatherHint: null, hadWetTrack: false,
   scLaps: 0,
-  playing: false, speed: 1,
+  playing: false, speed: 1, autoPause: true,
   setup: "BAL",
   pitBonusSec: 0, pitTrainedThisRound: false,
   radioUsedThisRace: false, activeRadio: null,
@@ -807,9 +844,9 @@ function resumeSavedGame() {
   });
   document.getElementById("startModal").style.display = "none";
   buildTrackSVG();
+  renderMainActionBar();
   buildEngineerPanels();
   updateSmoothMarkers(state.simProgress || 0);
-  syncControls();
   renderAll();
   log("セーブデータから再開しました。", "log-sys");
 }
@@ -849,19 +886,18 @@ function selectCareer(teamId) {
   state.playerTeamId = teamId;
   state.role = document.getElementById("startRoleSelect").value;
   state.confidence = 72;
+  state.lowConfStreak = 0;
   state.round = 0;
-  state.budget = 35;
+  state.opFund = 40;
   state.phase = "PRE";
   state.pitBonusSec = 0;
   state.history = { wins: 0, podiums: 0, poles: 0, seasons: [] };
   document.getElementById("startModal").style.display = "none";
   initCars();
   buildTrackSVG();
-  buildEngineerPanels();
-  updateSmoothMarkers(0);
   renderAll();
   saveGame();
-  log(`キャリア開始：${getMyTeam().name}（${state.role === 'TP' ? 'チーム代表' : 'レースエンジニア'} / 全${calendarTracks.length}戦）`, "log-sys");
+  log(`キャリア開始：${getMyTeam().name}（${state.role === 'TP' ? 'チーム代表' : 'レースエンジニア'} / 開発Cap $215M）`, "log-sys");
 }
 
 function switchTab(name) {
@@ -937,34 +973,48 @@ function initCars() {
   document.getElementById("postResultBanner").style.display = "none";
   document.getElementById("radioEventBox").style.display = "none";
   document.getElementById("lightsOverlay").style.display = "none";
-  syncControls();
+  renderMainActionBar();
 }
 
-function syncControls() {
+// コース直下のメイン操作バーをフェーズ別にシンプルに表示
+function renderMainActionBar() {
+  const bar = document.getElementById("mainActionBar");
   const p = state.phase;
   const track = getTrack();
-  const isSprintWeekend = !!track.sprint;
+  let html = "";
 
-  document.getElementById("qualiBtn").disabled = (p !== "PRE");
-
-  const sprintBtn = document.getElementById("sprintBtn");
-  sprintBtn.style.display = isSprintWeekend ? "inline-block" : "none";
-  sprintBtn.disabled = (p !== "QUALI_DONE");
-
-  const startBtn = document.getElementById("startBtn");
-  startBtn.textContent = isSprintWeekend ? "3. 決勝スタート" : "2. 決勝スタート";
-  startBtn.disabled = isSprintWeekend ? (p !== "SPRINT_DONE") : (p !== "QUALI_DONE");
-
-  const running = (p === "RACE" || p === "SPRINT");
-  document.getElementById("playBtn").disabled = !running;
-  document.getElementById("stepBtn").disabled = !running;
-  document.getElementById("speedBtn").disabled = !running;
-  document.getElementById("playBtn").textContent = state.playing ? "一時停止" : "自動進行";
-  document.getElementById("speedBtn").textContent = state.speed === 1 ? "1x" : "2x";
-
-  const nxt = document.getElementById("nextRoundBtn");
-  nxt.style.display = (p === "POST") ? "inline-block" : "none";
-  nxt.textContent = (state.round + 1 < calendarTracks.length) ? "次のGPへ" : "シーズン総括・次年へ";
+  if (p === "PRE") {
+    html = `<button class="ok big-act" onclick="enterQualifying()">1. 予選セッションへ進む (Q1 - Q3)</button>`;
+  } else if (p === "QUALI") {
+    const s = state.quali.session;
+    const r = state.quali.run;
+    const lbl = r === 1 ? `Q${s} Run 1 出走（前半アタック）` : `Q${s} Run 2 出走（ラストアタック）`;
+    html = `
+      <button class="ok big-act" onclick="runQualiAttempt()">${lbl}</button>
+      <button onclick="autoFinishQualifying()">残り予選を自動確定</button>
+    `;
+  } else if (p === "QUALI_DONE") {
+    if (track.sprint) {
+      html = `<button class="sprint big-act" onclick="startSprint()">2. スプリント開始 (6Laps)</button>`;
+    } else {
+      html = `<button class="primary big-act" onclick="triggerRaceStartLights()">2. 決勝スタート！</button>`;
+    }
+  } else if (p === "SPRINT_DONE") {
+    html = `<button class="primary big-act" onclick="triggerRaceStartLights()">3. 決勝スタート！</button>`;
+  } else if (p === "LIGHTS") {
+    html = `<button class="primary big-act" disabled>シグナル点灯中...</button>`;
+  } else if (p === "RACE" || p === "SPRINT") {
+    html = `
+      <button class="${state.playing ? '' : 'primary'}" onclick="togglePlay()">${state.playing ? '⏸ 一時停止' : '▶ 自動進行'}</button>
+      <button onclick="stepOneLap()">+1周</button>
+      <button onclick="toggleSpeed()">${state.speed === 1 ? '1x' : '2x'}</button>
+      <label class="chk"><input type="checkbox" ${state.autoPause?'checked':''} onchange="state.autoPause=this.checked" /> SC/雨で自動停止</label>
+    `;
+  } else if (p === "POST") {
+    const lbl = (state.round + 1 < calendarTracks.length) ? "次のGPへ進む →" : "シーズン総括・次年へ →";
+    html = `<button class="primary big-act" onclick="nextRound()">${lbl}</button>`;
+  }
+  bar.innerHTML = html;
 
   const pitBtn = document.getElementById("pitTrainBtn");
   pitBtn.style.display = state.role === "RE" ? "inline-block" : "none";
@@ -982,10 +1032,11 @@ function trainPitCrew() {
   state.pitTrainedThisRound = true;
   state.pitBonusSec = Math.min(2.5, +(state.pitBonusSec + 0.4).toFixed(1));
   log(`RE特訓完了：ピット作業タイムが累計 -${state.pitBonusSec.toFixed(1)}s 短縮されました！`, "log-pit");
-  syncControls();
   renderAll();
   saveGame();
 }
+
+/* ==================== リアルQ1/Q2/Q3ノックアウト予選 ==================== */
 
 function enterQualifying() {
   if (state.phase !== "PRE") return;
@@ -993,7 +1044,6 @@ function enterQualifying() {
   state.quali.session = 1;
   state.quali.run = 1;
   state.quali.redFlag = false;
-  syncControls();
   log(`=== Q1開始 (18:00) ：全22台出走・下位6台ノックアウト ===`, "log-sys");
   renderAll();
   saveGame();
@@ -1003,7 +1053,7 @@ function setQualiOpt(driverId, key, val) {
   const ent = state.quali.entries[driverId];
   if (!ent || state.phase !== "QUALI") return;
   ent[key] = val;
-  renderQualiControls();
+  buildEngineerPanels();
 }
 
 function calcSingleQualiLap(c, sessionNum, runNum, ent) {
@@ -1213,7 +1263,6 @@ function completeQualifyingGrid() {
 
   state.phase = "QUALI_DONE";
   state.quali.redFlag = false;
-  syncControls();
   buildEngineerPanels();
   updateSmoothMarkers(0);
   const pole = state.cars[0];
@@ -1239,80 +1288,7 @@ function getQualiDisplayOrder() {
   });
 }
 
-function renderQualiControls() {
-  const box = document.getElementById("qualiControlBox");
-  if (state.phase !== "QUALI") {
-    box.style.display = "none";
-    return;
-  }
-  box.style.display = "block";
-  const s = state.quali.session;
-  const r = state.quali.run;
-  const cutRank = s === 1 ? 16 : (s === 2 ? 10 : 0);
-  const ordered = getQualiDisplayOrder();
-  const qKey = "q" + s;
-  const myCars = state.cars.filter(c => c.team.id === state.playerTeamId);
-
-  const myCardsHtml = myCars.map(c => {
-    const ent = state.quali.entries[c.driver.id];
-    if (ent.ko > 0) {
-      return `<div class="car-panel" style="opacity:0.65;"><div class="car-head"><span><span class="team-dot" style="background:${c.team.color}"></span>${c.driver.name}</span><span class="ko-tag">[OUT Q${ent.ko}] 予選敗退確定</span></div></div>`;
-    }
-    const myRank = ordered.findIndex(x => x.driver.id === c.driver.id) + 1;
-    const best = ent[qKey];
-    let statusTxt = "未アタック";
-    if (best) {
-      if (s < 3) {
-        const cutCar = ordered[cutRank - 1];
-        const cutTime = state.quali.entries[cutCar?.driver.id]?.[qKey];
-        if (cutTime) {
-          const diff = best - cutTime;
-          statusTxt = myRank <= cutRank
-            ? `<span style="color:#4ade80;">暫定P${myRank} (安全圏 ${diff.toFixed(3)}s)</span>`
-            : `<span style="color:#f87171;">暫定P${myRank} (敗退圏 +${diff.toFixed(3)}s)</span>`;
-        } else statusTxt = `暫定P${myRank}`;
-      } else {
-        const poleTime = state.quali.entries[ordered[0].driver.id]?.q3;
-        statusTxt = myRank === 1 ? `<span style="color:#c084fc;">暫定P1 (POLE)</span>` : `暫定P${myRank} (+${(best - poleTime).toFixed(3)}s)`;
-      }
-    }
-    const softDots = "●".repeat(ent.newSofts) + "○".repeat(Math.max(0, (getTrack().sprint ? 3 : 4) - ent.newSofts));
-
-    return `
-      <div class="car-panel" style="margin-bottom:6px;">
-        <div class="car-head">
-          <span><span class="team-dot" style="background:${c.team.color}"></span>${c.driver.name} <span class="muted">(新品S残: ${softDots})</span></span>
-          <span style="font-size:0.75rem;">${statusTxt}</span>
-        </div>
-        <div class="mini-row">
-          <span>タイヤ:</span>
-          <span class="chip-group">
-            ${["S","M","I","W"].map(t => `<button class="chip ${ent.tire===t?'active-tire':''}" onclick="setQualiOpt('${c.driver.id}','tire','${t}')">${t}${t==='S'&&ent.newSofts===0?'(中)':''}</button>`).join("")}
-          </span>
-          <span>アタック:</span>
-          <span class="chip-group">
-            ${Object.entries(Q_ATTACK).map(([k,v]) => `<button class="chip ${ent.mode===k?(k==='PUSH'?'active-push':(k==='SAFE'?'active-save':'active-std')):''}" onclick="setQualiOpt('${c.driver.id}','mode','${k}')">${v.label}</button>`).join("")}
-          </span>
-          ${r === 2 ? `<label class="chk" style="margin-left:4px;"><input type="checkbox" ${ent.stay?'checked':''} onchange="setQualiOpt('${c.driver.id}','stay',this.checked)" /> ガレージ待機(温存)</label>` : ""}
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  const runBtnLabel = r === 1 ? `Q${s} Run 1 出走（ファーストアタック）` : `Q${s} Run 2 出走（ラストアタック・路面進化）`;
-
-  box.innerHTML = `
-    <div class="quali-head">
-      <span>⏱ QUALIFYING Q${s} / 3 — Run ${r}/2 ${s<3?`（上位${cutRank}台進出）`:`（ポールポジション決定戦）`}</span>
-      <span class="muted">路面進化: ${r===2?'+極大':'標準'}</span>
-    </div>
-    ${myCardsHtml}
-    <div class="controls">
-      <button class="ok" onclick="runQualiAttempt()">${runBtnLabel}</button>
-      <button onclick="autoFinishQualifying()">残りを自動ダイジェスト確定</button>
-    </div>
-  `;
-}
+/* ==================== スプリント＆決勝 ==================== */
 
 function setStartTire(driverId, tireCode) {
   if (state.phase !== "QUALI_DONE" && state.phase !== "SPRINT_DONE") return;
@@ -1346,8 +1322,6 @@ function startSprint() {
   state.playing = true;
   log(`=== ${getTrack().name} スプリント(6Laps) スタート！ ===`, "log-rad");
   prepareNextLap();
-  syncControls();
-  buildEngineerPanels();
   lastFrameTime = performance.now();
   if (!rafId) rafId = requestAnimationFrame(animationLoop);
   renderAll();
@@ -1385,8 +1359,6 @@ function finishSprint() {
     state.prevTimes[c.driver.id] = c.totalTime;
     state.currTimes[c.driver.id] = c.totalTime;
   });
-  syncControls();
-  buildEngineerPanels();
   updateSmoothMarkers(0);
   renderAll();
   saveGame();
@@ -1398,7 +1370,7 @@ function triggerRaceStartLights() {
   if (!track.sprint && state.phase !== "QUALI_DONE") return;
 
   state.phase = "LIGHTS";
-  syncControls();
+  renderMainActionBar();
   const overlay = document.getElementById("lightsOverlay");
   overlay.style.display = "flex";
   for (let i = 0; i < 5; i++) document.getElementById("lt" + i).classList.remove("on");
@@ -1444,8 +1416,6 @@ function startRaceNow() {
   state.simProgress = 0;
   log(`=== ${track.name} 決勝スタート（天候: ${state.weather}） ===`, "log-sys");
   prepareNextLap();
-  syncControls();
-  buildEngineerPanels();
   lastFrameTime = performance.now();
   if (!rafId) rafId = requestAnimationFrame(animationLoop);
   renderAll();
@@ -1455,7 +1425,7 @@ function togglePlay() {
   if (state.phase !== "RACE" && state.phase !== "SPRINT") return;
   if (state.activeRadio) return;
   state.playing = !state.playing;
-  syncControls();
+  renderMainActionBar();
   if (state.playing) {
     lastFrameTime = performance.now();
     if (!rafId) rafId = requestAnimationFrame(animationLoop);
@@ -1466,7 +1436,6 @@ function stepOneLap() {
   if (state.phase !== "RACE" && state.phase !== "SPRINT") return;
   if (state.activeRadio) return;
   state.playing = false;
-  syncControls();
   const limit = state.totalLapsCurrent;
   if (state.simProgress < 0.99) {
     state.simProgress = 1;
@@ -1488,14 +1457,13 @@ function stepOneLap() {
 
 function toggleSpeed() {
   state.speed = state.speed === 1 ? 2.2 : 1;
-  syncControls();
+  renderMainActionBar();
 }
 
 function pauseForEventIfNeeded(reason) {
-  const auto = document.getElementById("autoPauseChk")?.checked;
-  if (auto && state.playing) {
+  if (state.autoPause && state.playing) {
     state.playing = false;
-    syncControls();
+    renderMainActionBar();
     log(`【オートポーズ】${reason}のため一時停止しました。`, "log-sys");
   }
 }
@@ -1507,7 +1475,7 @@ function triggerRadioEventIfEligible() {
 
   state.radioUsedThisRace = true;
   state.playing = false;
-  syncControls();
+  renderMainActionBar();
 
   const leadCar = [...myCars].sort((a, b) => a.totalTime - b.totalTime)[0];
   const scenarios = [
@@ -1515,15 +1483,15 @@ function triggerRadioEventIfEligible() {
       title: `📻 TEAM RADIO (${leadCar.driver.name})`,
       msg: `「今のマシンバランスは最高だ！リスクを承知でエンジン出力を上げてアタックしてもいいか？」`,
       choices: [
-        { label: "アタック許可 (ペース↑ / リスク微増)", fn: () => { leadCar.radioPaceBonus = -0.35; leadCar.pace = "PUSH"; log(`無線指示: ${leadCar.driver.name} にフルアタックを許可！`, "log-rad"); } },
-        { label: "冷静に現状維持", fn: () => { leadCar.ers = Math.min(100, leadCar.ers + 15); log(`無線指示: ${leadCar.driver.name} にバッテリー温存を指示 (ERS+15%)`, "log-rad"); } }
+        { label: "アタック許可 (ペース↑)", fn: () => { leadCar.radioPaceBonus = -0.35; leadCar.pace = "PUSH"; log(`無線指示: ${leadCar.driver.name} にフルアタックを許可！`, "log-rad"); } },
+        { label: "冷静に現状維持 (ERS+15%)", fn: () => { leadCar.ers = Math.min(100, leadCar.ers + 15); log(`無線指示: ${leadCar.driver.name} にバッテリー温存を指示`, "log-rad"); } }
       ]
     },
     {
       title: `📻 TEAM RADIO (${leadCar.driver.name})`,
       msg: `「タイヤのグリップがまだ残っている！このままタイヤを労わってスティントを延ばすべきか？」`,
       choices: [
-        { label: "タイヤ温存モード (+18% 回復相当)", fn: () => { leadCar.wear = Math.min(100, leadCar.wear + 18); leadCar.pace = "SAVE"; log(`無線指示: ${leadCar.driver.name} タイヤマネジメント成功！`, "log-rad"); } },
+        { label: "タイヤ温存モード (+18%相当)", fn: () => { leadCar.wear = Math.min(100, leadCar.wear + 18); leadCar.pace = "SAVE"; log(`無線指示: ${leadCar.driver.name} タイヤマネジメント成功！`, "log-rad"); } },
         { label: "構わずプッシュ継続", fn: () => { leadCar.radioPaceBonus = -0.22; log(`無線指示: ${leadCar.driver.name} プッシュ継続！`, "log-rad"); } }
       ]
     }
@@ -1536,7 +1504,7 @@ function triggerRadioEventIfEligible() {
       title: `📻 TEAM RADIO (${back.driver.name})`,
       msg: `「前の ${front.driver.name} より僕の方がペースが速い！ポジションを入れ替えてくれないか？」`,
       choices: [
-        { label: `${back.driver.name} を先行させる (チームオーダー)`, fn: () => {
+        { label: `${back.driver.name} を先行させる`, fn: () => {
           const tmp = front.totalTime; front.totalTime = back.totalTime + 0.35; back.totalTime = tmp;
           back.radioPaceBonus = -0.25;
           log(`チームオーダー発動：${back.driver.name} が前に出ました！`, "log-rad");
@@ -1660,11 +1628,13 @@ function prepareNextLap() {
     const ers = ERS[c.ersMode];
     const tire = TIRE[c.tire];
 
-    const relRisk = Math.max(0.0007, (100 - c.team.rel) * 0.00017);
+    const relRisk = Math.max(0.0006, (100 - c.team.rel) * 0.00015);
     const aquaRisk = (state.weather === "HEAVY" && c.tire === "I") ? 0.012 : 0;
     if (state.scLaps === 0 && Math.random() < relRisk + pace.dnf * 0.11 + aquaRisk) {
       c.dnf = true;
-      log(`L${state.lap}: 【DNF】${c.driver.name} (${c.team.name}) ${aquaRisk > 0 && Math.random() < 0.5 ? 'ハイドロプレーニング' : 'マシントラブル'}`, "log-dnf");
+      // 開発キャップから修復費消費（$3.5M）
+      c.team.devCapLeft = Math.max(0, +(c.team.devCapLeft - 3.5).toFixed(1));
+      log(`L${state.lap}: 【DNF】${c.driver.name} (${c.team.name}) ${aquaRisk > 0 && Math.random() < 0.5 ? 'ハイドロプレーニング' : 'マシントラブル'}${isMine ? '（修復費 -$3.5M Cap）' : ''}`, "log-dnf");
       planned[c.driver.id] = { dnf: true, total: c.totalTime, lapTime: null };
       return;
     }
@@ -1967,16 +1937,28 @@ function finishRace() {
     if (!c.dnf && c.team.id === myTeam.id) state.history.podiums += 1;
   });
 
+  // AIチームのコストキャップ$215M内での開発
   teams.forEach(t => {
-    if (t.id !== state.playerTeamId && Math.random() < 0.25) {
+    if (t.id !== state.playerTeamId && Math.random() < 0.30) {
       const stat = ["pu", "aero", "rel"][Math.floor(Math.random() * 3)];
-      t[stat] = Math.min(99, t[stat] + 1);
+      const cost = getUpgradeCost(stat, t[stat]);
+      if (t[stat] < 99 && t.devCapLeft >= cost) {
+        t.devCapLeft = +(t.devCapLeft - cost).toFixed(1);
+        t[stat] = Math.min(99, t[stat] + (stat === "rel" ? 3 : 2));
+      }
     }
   });
 
+  // 信頼度のマイルド調整 & 解任危機（連続低迷）判定
   const myBestPos = ranked.findIndex(c => c.team.id === myTeam.id) + 1;
   const diff = myTeam.expectPos - myBestPos;
-  state.confidence = Math.max(0, Math.min(100, state.confidence + diff * 9 - (myBestPos > myTeam.expectPos + 3 ? 10 : 0)));
+  let confDelta = Math.round(diff * 3.5);
+  if (diff === 0) confDelta = 2; // 目標通りなら+2%
+  confDelta = Math.max(-10, Math.min(12, confDelta));
+  state.confidence = Math.max(0, Math.min(100, state.confidence + confDelta));
+
+  if (state.confidence <= 15) state.lowConfStreak = (state.lowConfStreak || 0) + 1;
+  else state.lowConfStreak = 0;
 
   const teamRanked = [...teams].sort((a, b) => b.pts - a.pts);
   const myTeamRank = teamRanked.findIndex(t => t.id === myTeam.id);
@@ -1984,23 +1966,29 @@ function finishRace() {
   const myDrivers = allDrivers.filter(d => d.teamId === myTeam.id);
   const upkeep = +((myDrivers.reduce((s, d) => s + d.salary, 0)) / calendarTracks.length).toFixed(1);
   const net = +(prize - upkeep).toFixed(1);
-  state.budget = +(Math.max(0, state.budget + net)).toFixed(1);
+  state.opFund = +(Math.max(0, state.opFund + net)).toFixed(1);
 
   const flCar = [...state.cars].filter(c => c.bestLap).sort((a, b) => a.bestLap - b.bestLap)[0];
   const banner = document.getElementById("postResultBanner");
   banner.style.display = "block";
-  banner.innerHTML = `🏁 <strong>WINNER:</strong> ${ranked[0]?.driver.name} (${ranked[0]?.team.name}) ｜ ⚡ <strong>FL:</strong> ${flCar ? `${flCar.driver.name} (${fmtLap(flCar.bestLap)})` : '-'} ｜ 💰 純収益: <strong>${net>=0?'+':''}$${net}M</strong>`;
+  banner.innerHTML = `🏁 <strong>WINNER:</strong> ${ranked[0]?.driver.name} (${ranked[0]?.team.name}) ｜ ⚡ <strong>FL:</strong> ${flCar ? `${flCar.driver.name} (${fmtLap(flCar.bestLap)})` : '-'} ｜ 💰 運用収支: <strong>${net>=0?'+':''}$${net}M</strong>`;
 
-  syncControls();
-  log(`チェッカー！最高位 P${myBestPos} / 純収益 ${net>=0?'+':''}$${net}M / 信頼度 ${state.confidence}%`, "log-sys");
+  log(`チェッカー！最高位 P${myBestPos} / 運用収支 ${net>=0?'+':''}$${net}M / 信頼度 ${state.confidence}%`, "log-sys");
 
-  if (state.confidence <= 20) {
+  // 解任は「第4戦以降 かつ 信頼度15%以下が2戦連続」の場合のみ発動
+  if (state.round >= 3 && state.lowConfStreak >= 2) {
     triggerOfferModal("FIRED");
-  } else if (state.role === "RE" && (state.confidence >= 88 || myBestPos <= 3)) {
-    triggerOfferModal("PROMOTE");
-  } else if (state.round + 1 >= calendarTracks.length) {
-    showSeasonSummary();
+  } else {
+    if (state.confidence <= 25) {
+      log(`⚠【警告】信頼度が低下しています (${state.confidence}%)。好成績で回復してください。`, "log-dnf");
+    }
+    if (state.role === "RE" && (state.confidence >= 88 || myBestPos <= 3)) {
+      triggerOfferModal("PROMOTE");
+    } else if (state.round + 1 >= calendarTracks.length) {
+      showSeasonSummary();
+    }
   }
+  renderAll();
   saveGame();
 }
 
@@ -2013,7 +2001,7 @@ function triggerOfferModal(mode) {
   if (mode === "FIRED") {
     document.getElementById("offerTitle").textContent = "解任通告：他チームからオファー到着";
     document.getElementById("offerTitle").style.color = "#f87171";
-    document.getElementById("offerDesc").textContent = `${myTeam.name} の信頼度が限界を下回り解任されました。次の契約先を選んでください。`;
+    document.getElementById("offerDesc").textContent = `${myTeam.name} の成績不振により解任されました。次の契約先を選んでください。`;
     declineWrap.style.display = "none";
     const candidates = teams.filter(t => t.id !== state.playerTeamId).sort(() => Math.random() - 0.5).slice(0, 3);
     list.innerHTML = candidates.map((t, idx) => renderOfferCard(t, idx === 0 ? "RE" : (Math.random() < 0.5 ? "TP" : "RE"))).join("");
@@ -2045,6 +2033,7 @@ function acceptOffer(teamId, role) {
   state.playerTeamId = teamId;
   state.role = role;
   state.confidence = 70;
+  state.lowConfStreak = 0;
   document.getElementById("offerModal").style.display = "none";
   log(`契約成立：${getMyTeam().name}（${role === 'TP' ? 'チーム代表' : 'レースエンジニア'}）`, "log-sys");
   buildTrackSVG();
@@ -2072,7 +2061,7 @@ function showSeasonSummary() {
     <p>🏆 <strong>ドライバーズ王者：</strong>${wdc.name} (${wdc.pts} pts)</p>
     <p>🏭 <strong>コンストラクターズ王者：</strong>${wcc.name} (${wcc.pts} pts)</p>
     <p>📊 <strong>${getMyTeam().name} の結果：</strong>ランキング ${myRank}位 (${getMyTeam().pts} pts)</p>
-    ${isRegReset ? `<p style="color:#38bdf8;">⚡ <strong>次年は大型レギュレーション改定年！</strong> 全チームのPU/空力性能が再編されます。</p>` : `<p class="muted">※次シーズンへ進むとポイントがリセットされ、新規開発予算+$25Mが支給されます。若手ドライバーも成長します。</p>`}
+    ${isRegReset ? `<p style="color:#38bdf8;">⚡ <strong>次年は大型レギュレーション改定年！</strong> 全チームのPU/空力性能が再編されます。</p>` : `<p class="muted">※次シーズンへ進むと全チームの開発枠が $215M にリセットされ、運用スポンサー収入 +$18M が支給されます。</p>`}
   `;
   document.getElementById("seasonModal").style.display = "flex";
 }
@@ -2081,12 +2070,14 @@ function startNextSeason() {
   state.year += 1;
   state.round = 0;
   state.phase = "PRE";
-  state.budget = +(state.budget + 25).toFixed(1);
-  state.confidence = Math.max(60, state.confidence);
+  state.opFund = +(state.opFund + 18).toFixed(1);
+  state.confidence = Math.max(62, state.confidence);
+  state.lowConfStreak = 0;
   const isRegReset = state.year % 3 === 0;
 
   teams.forEach(t => {
     t.pts = 0;
+    t.devCapLeft = COST_CAP_ANNUAL;
     if (isRegReset) {
       t.pu = Math.max(70, Math.min(92, Math.round(74 + (t.pu - 74) * 0.45 + Math.random() * 10)));
       t.aero = Math.max(70, Math.min(92, Math.round(74 + (t.aero - 74) * 0.45 + Math.random() * 10)));
@@ -2110,7 +2101,7 @@ function startNextSeason() {
   updateSmoothMarkers(0);
   renderAll();
   saveGame();
-  log(`=== ${state.year}年シーズン開幕！${isRegReset ? '【レギュレーション改定】' : ''}開発予算+$25M ===`, "log-sys");
+  log(`=== ${state.year}年シーズン開幕！開発Cap $215M / 運用資金 +$18M ===`, "log-sys");
 }
 
 function nextRound() {
@@ -2135,9 +2126,10 @@ function getRankedCars() {
   });
 }
 
+// $215Mコストキャップ準拠の開発コスト計算
 function getUpgradeCost(stat, lv) {
-  const base = stat === "rel" ? 6 : 8;
-  return Math.round(base + Math.max(0, lv - 78) * 0.55);
+  if (stat === "rel") return Math.round(12 + Math.max(0, lv - 76) * 0.5);
+  return Math.round(18 + Math.max(0, lv - 76) * 0.7);
 }
 
 function upgradeStat(stat) {
@@ -2145,11 +2137,12 @@ function upgradeStat(stat) {
   const myTeam = getMyTeam();
   if (myTeam[stat] >= 99) return log("すでに最大レベル (99) です。");
   const cost = getUpgradeCost(stat, myTeam[stat]);
-  if (state.budget < cost) return log(`資金が不足しています（必要: $${cost}M）`);
-  state.budget = +(state.budget - cost).toFixed(1);
-  myTeam[stat] = Math.min(99, myTeam[stat] + 3);
+  if (myTeam.devCapLeft < cost) return log(`コストキャップ残高が不足しています（必要: $${cost}M / 残: $${myTeam.devCapLeft}M）`);
+  myTeam.devCapLeft = +(myTeam.devCapLeft - cost).toFixed(1);
+  const gain = stat === "rel" ? 3 : 2;
+  myTeam[stat] = Math.min(99, myTeam[stat] + gain);
   activeDevPart = stat;
-  log(`開発完了: ${stat.toUpperCase()} +3（費用 $${cost}M / 残資金 $${state.budget}M）`, "log-sys");
+  log(`開発完了: ${stat.toUpperCase()} +${gain}（Cap消費 $${cost}M / 残Cap $${myTeam.devCapLeft}M）`, "log-sys");
   renderAll();
   saveGame();
 }
@@ -2162,8 +2155,8 @@ function signDriver(freeId) {
   if (!f) return;
   const slot = Number(document.getElementById("replaceSlot")?.value || 0);
   const old = myDrivers[slot];
-  if (state.budget < f.salary) return log("契約金が不足しています。");
-  state.budget = +(state.budget - f.salary).toFixed(1);
+  if (state.opFund < f.salary) return log("運用資金が不足しています。");
+  state.opFund = +(state.opFund - f.salary).toFixed(1);
   old.teamId = null;
   f.teamId = state.playerTeamId;
 
@@ -2171,7 +2164,7 @@ function signDriver(freeId) {
   if (carToUpdate) carToUpdate.driver = f;
   if (state.phase === "PRE") initCars();
 
-  log(`契約成立: ${old.name} ⇄ ${f.name}`, "log-sys");
+  log(`契約成立: ${old.name} ⇄ ${f.name}（運用資金残 $${state.opFund}M）`, "log-sys");
   buildTrackSVG();
   buildEngineerPanels();
   updateSmoothMarkers(state.simProgress);
@@ -2193,12 +2186,62 @@ function buildEngineerPanels() {
   const track = getTrack();
 
   if (state.phase === "QUALI") {
-    wrap.innerHTML = "";
-    renderQualiControls();
+    const s = state.quali.session;
+    const r = state.quali.run;
+    const cutRank = s === 1 ? 16 : (s === 2 ? 10 : 0);
+    const ordered = getQualiDisplayOrder();
+    const qKey = "q" + s;
+    document.getElementById("engSectionTitle").textContent = `予選 Q${s}/3 (Run ${r}/2) 戦略`;
+    document.getElementById("startTireHint").textContent = s < 3 ? `上位${cutRank}台がQ${s+1}へ進出` : "ポールポジション決定戦";
+
+    wrap.innerHTML = myCars.map(c => {
+      const ent = state.quali.entries[c.driver.id];
+      if (ent.ko > 0) {
+        return `<div class="car-panel" style="opacity:0.65;"><div class="car-head"><span><span class="team-dot" style="background:${c.team.color}"></span>${c.driver.name}</span><span class="ko-tag">[OUT Q${ent.ko}] 予選敗退確定</span></div></div>`;
+      }
+      const myRank = ordered.findIndex(x => x.driver.id === c.driver.id) + 1;
+      const best = ent[qKey];
+      let statusTxt = "未アタック";
+      if (best) {
+        if (s < 3) {
+          const cutCar = ordered[cutRank - 1];
+          const cutTime = state.quali.entries[cutCar?.driver.id]?.[qKey];
+          if (cutTime) {
+            const diff = best - cutTime;
+            statusTxt = myRank <= cutRank
+              ? `<span style="color:#4ade80;">暫定P${myRank} (安全圏 ${diff.toFixed(3)}s)</span>`
+              : `<span style="color:#f87171;">暫定P${myRank} (敗退圏 +${diff.toFixed(3)}s)</span>`;
+          } else statusTxt = `暫定P${myRank}`;
+        } else {
+          const poleTime = state.quali.entries[ordered[0].driver.id]?.q3;
+          statusTxt = myRank === 1 ? `<span style="color:#c084fc;">暫定P1 (POLE)</span>` : `暫定P${myRank} (+${(best - poleTime).toFixed(3)}s)`;
+        }
+      }
+      const softDots = "●".repeat(ent.newSofts) + "○".repeat(Math.max(0, (track.sprint ? 3 : 4) - ent.newSofts));
+      return `
+        <div class="car-panel">
+          <div class="car-head">
+            <span><span class="team-dot" style="background:${c.team.color}"></span>${c.driver.name} <span class="muted">(新品S: ${softDots})</span></span>
+            <span style="font-size:0.75rem;">${statusTxt}</span>
+          </div>
+          <div class="mini-row">
+            <span>タイヤ:</span>
+            <span class="chip-group">
+              ${["S","M","I","W"].map(t => `<button class="chip ${ent.tire===t?'active-tire':''}" onclick="setQualiOpt('${c.driver.id}','tire','${t}')">${t}${t==='S'&&ent.newSofts===0?'(中)':''}</button>`).join("")}
+            </span>
+            <span>アタック:</span>
+            <span class="chip-group">
+              ${Object.entries(Q_ATTACK).map(([k,v]) => `<button class="chip ${ent.mode===k?(k==='PUSH'?'active-push':(k==='SAFE'?'active-save':'active-std')):''}" onclick="setQualiOpt('${c.driver.id}','mode','${k}')">${v.label}</button>`).join("")}
+            </span>
+            ${r === 2 ? `<label class="chk" style="margin-left:4px;"><input type="checkbox" ${ent.stay?'checked':''} onchange="setQualiOpt('${c.driver.id}','stay',this.checked)" /> ガレージ待機</label>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
     return;
   }
-  document.getElementById("qualiControlBox").style.display = "none";
 
+  document.getElementById("engSectionTitle").textContent = "自チーム エンジニア指示";
   const canPickStart = (state.phase === "SPRINT_DONE") || (!track.sprint && state.phase === "QUALI_DONE");
   document.getElementById("startTireHint").textContent = canPickStart ? "決勝スタートタイヤを選択可能！" : (state.phase === "PRE" ? "予選前にFPセッティング可能" : "レース中ワンタップ指示");
 
@@ -2253,7 +2296,7 @@ function buildEngineerPanels() {
 }
 
 function updateEngineerPanels() {
-  if (state.phase === "QUALI") return renderQualiControls();
+  if (state.phase === "QUALI") return;
   const myCars = state.cars.filter(c => c.team.id === state.playerTeamId);
   myCars.forEach(c => {
     const id = c.driver.id;
@@ -2262,13 +2305,9 @@ function updateEngineerPanels() {
     dnfEl.innerHTML = c.dnf ? '<span class="dnf">[DNF]</span>' : (c.tirePenalty ? '<span class="dnf">[+30s]</span>' : '');
 
     const compEl = document.getElementById(`comp-${id}`);
-    if (state.phase === "SPRINT") {
-      compEl.innerHTML = '<span class="comp-ok">SPRINT</span>';
-    } else if (state.hadWetTrack || c.usedWet || c.usedDryTires.length >= 2) {
-      compEl.innerHTML = '<span class="comp-ok">義務OK</span>';
-    } else {
-      compEl.innerHTML = '<span class="comp-req">要2種目</span>';
-    }
+    if (state.phase === "SPRINT") compEl.innerHTML = '<span class="comp-ok">SPRINT</span>';
+    else if (state.hadWetTrack || c.usedWet || c.usedDryTires.length >= 2) compEl.innerHTML = '<span class="comp-ok">義務OK</span>';
+    else compEl.innerHTML = '<span class="comp-req">要2種目</span>';
 
     const tb = document.getElementById(`tireBadge-${id}`);
     tb.className = `tire t-${c.tire}`;
@@ -2362,7 +2401,7 @@ function highlightDevPart(part) {
   const descs = {
     pu: `<strong>PU（パワーユニット・ハイブリッド / Lv.${myTeam.pu}）</strong>：2026年規定の高出力MGU-Kと内燃エンジン。直線重視サーキットでの最高速と加速力に直結します。`,
     aero: `<strong>空力（アクティブエアロ・フロア / Lv.${myTeam.aero}）</strong>：前後アクティブウイングとグラウンドエフェクトフロア。コーナー速度とトラクション性能を高めます。`,
-    rel: `<strong>信頼性（冷却系・ギアボックス・シャーシ / Lv.${myTeam.rel}）</strong>：パワーユニット冷却と駆動系剛性。トラブルによるDNFとPU交換グリッド降格を防ぎます。`
+    rel: `<strong>信頼性（冷却系・ギアボックス・シャーシ / Lv.${myTeam.rel}）</strong>：パワーユニット冷却と駆動系剛性。DNF修復費の発生とPU交換グリッド降格を防ぎます。`
   };
   document.getElementById("devPartDesc").innerHTML = descs[part] || "各部位をクリックして詳細を確認できます。";
   ["pu","aero","rel"].forEach(p => {
@@ -2438,10 +2477,12 @@ function renderAll() {
   const myTeam = getMyTeam();
   document.getElementById("headerTeamName").textContent = myTeam.name;
   document.getElementById("headerRoleBadge").textContent = state.role === "TP" ? "チーム代表" : "レースエンジニア";
+  document.getElementById("hotSeatBadge").style.display = state.confidence <= 25 ? "inline-block" : "none";
   document.getElementById("yearInfo").textContent = state.year;
   document.getElementById("roundInfo").textContent = `${state.round + 1}/${calendarTracks.length}`;
   document.getElementById("confInfo").textContent = `${state.confidence}%`;
-  document.getElementById("budgetInfo").textContent = `$${state.budget}M`;
+  document.getElementById("opFundInfo").textContent = `$${state.opFund}M`;
+  document.getElementById("devCapInfo").textContent = `$${myTeam.devCapLeft}M`;
   document.getElementById("ptsInfo").textContent = myTeam.pts;
   document.getElementById("weatherInfo").textContent = state.weather;
   document.getElementById("trackTitle").textContent = `Rd.${state.round + 1} ${track.name} (${track.laps}Laps)`;
@@ -2466,6 +2507,8 @@ function renderAll() {
   document.getElementById("rfBadge").style.display = state.quali.redFlag ? "inline-block" : "none";
   document.getElementById("radarBadge").textContent = state.role === "RE" ? "（RE特典：天候レーダー稼働中）" : "";
 
+  renderMainActionBar();
+
   const canSetup = state.phase === "PRE";
   document.getElementById("setupChips").innerHTML = Object.entries(SETUP_MODES).map(([k, v]) => `
     <button class="chip ${state.setup===k ? 'active-std' : ''}" ${canSetup?'':'disabled'} onclick="setSetup('${k}')">${v.label}</button>
@@ -2477,7 +2520,9 @@ function renderAll() {
 
   const isTP = state.role === "TP";
   const canSignNow = isTP && (state.phase === "PRE" || state.phase === "POST");
-  document.getElementById("devBudgetTxt").textContent = `$${state.budget}M`;
+  document.getElementById("devCapTxt").textContent = `$${myTeam.devCapLeft}M`;
+  document.getElementById("capBarFill").style.width = `${Math.max(0, Math.min(100, (myTeam.devCapLeft / COST_CAP_ANNUAL) * 100))}%`;
+  document.getElementById("driverOpFundTxt").textContent = `$${state.opFund}M`;
   document.getElementById("devLockNote").style.display = isTP ? "none" : "block";
   document.getElementById("driverLockNote").style.display = isTP ? "none" : "block";
   document.getElementById("driverPhaseNote").style.display = (isTP && !canSignNow) ? "block" : "none";
@@ -2488,15 +2533,15 @@ function renderAll() {
   document.getElementById("devList").innerHTML = `
     <div id="dev-row-pu" class="dev-row" onmouseenter="highlightDevPart('pu')">
       <div><strong>PU (動力・ハイブリッド)</strong>: Lv.${myTeam.pu}<div class="muted">直線スピード・加速力</div></div>
-      <button ${isTP && myTeam.pu<99?'':'disabled'} onclick="upgradeStat('pu')">${myTeam.pu>=99?'MAX':`強化 +3 ($${cPu}M)`}</button>
+      <button ${isTP && myTeam.pu<99 && myTeam.devCapLeft>=cPu?'':'disabled'} onclick="upgradeStat('pu')">${myTeam.pu>=99?'MAX':`強化 +2 (Cap $${cPu}M)`}</button>
     </div>
     <div id="dev-row-aero" class="dev-row" onmouseenter="highlightDevPart('aero')">
       <div><strong>空力 (アクティブエアロ)</strong>: Lv.${myTeam.aero}<div class="muted">コーナリング・ダウンフォース</div></div>
-      <button ${isTP && myTeam.aero<99?'':'disabled'} onclick="upgradeStat('aero')">${myTeam.aero>=99?'MAX':`強化 +3 ($${cAero}M)`}</button>
+      <button ${isTP && myTeam.aero<99 && myTeam.devCapLeft>=cAero?'':'disabled'} onclick="upgradeStat('aero')">${myTeam.aero>=99?'MAX':`強化 +2 (Cap $${cAero}M)`}</button>
     </div>
     <div id="dev-row-rel" class="dev-row" onmouseenter="highlightDevPart('rel')">
-      <div><strong>信頼性 (冷却・シャーシ)</strong>: Lv.${myTeam.rel}<div class="muted">DNF・PU交換ペナルティの低減</div></div>
-      <button ${isTP && myTeam.rel<99?'':'disabled'} onclick="upgradeStat('rel')">${myTeam.rel>=99?'MAX':`強化 +3 ($${cRel}M)`}</button>
+      <div><strong>信頼性 (冷却・シャーシ)</strong>: Lv.${myTeam.rel}<div class="muted">DNF修復費・PU交換ペナルティ低減</div></div>
+      <button ${isTP && myTeam.rel<99 && myTeam.devCapLeft>=cRel?'':'disabled'} onclick="upgradeStat('rel')">${myTeam.rel>=99?'MAX':`強化 +3 (Cap $${cRel}M)`}</button>
     </div>
   `;
   renderF1CarDiagram();
@@ -2512,7 +2557,7 @@ function renderAll() {
   document.getElementById("marketDrivers").innerHTML = getMarketDrivers().map(f => `
     <div class="driver-card">
       <div><strong>${f.name}</strong> (${f.age}歳)<br><span class="muted">速さ ${f.skill} / タイヤ ${f.tireM} / 安定 ${f.cons}</span></div>
-      <button ${canSignNow?'':'disabled'} onclick="signDriver('${f.id}')">契約 ($${f.salary}M)</button>
+      <button ${canSignNow && state.opFund>=f.salary?'':'disabled'} onclick="signDriver('${f.id}')">契約 ($${f.salary}M)</button>
     </div>
   `).join("");
 
